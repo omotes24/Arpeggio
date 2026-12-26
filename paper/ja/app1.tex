@@ -1,0 +1,169 @@
+% app1.tex -- 付録A--E: 関連研究の補足, 証明, 計算の定義
+\appendix\raggedbottom
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpbot}{0pt plus 1fil}\makeatother      % pages of tables begin at the top
+\section{関連研究の補足}
+\label{app:related}
+\paragraph{共分散行列と順位.} 2つの共分散行列を結ぶ最短の道は, 拡散テンソル画像の補間などに使われてきた~\cite{pennec2006riemannian,bhatia2007pdm}. 本論文は, 学習画像から, 関係を失わせた学習画像へ向かう道の上の位置で, 見慣れなさを測る. 学習画像の中での順位で分布外を検知する方法~\cite{bergamin2022combined,haroush2022framework,bates2023conformal}に対し, \method は, 何の順位をとるかを, 関係を失わせた学習画像から決める. 距離を割る長さも, 近くのデータどうしの距離~\cite{breunig2000lof,tax2001occ}, $k$ 近傍~\cite{sun2022knn}, 共分散~\cite{lee2018mahalanobis}ではなく, 関係を失わせたら反応がどれだけ動くかで決める.
+
+\paragraph{並べ替えと, ネットワークの部分の取り替え.} 小片の並べ替えは, 本文に挙げたもののほかに, 読むブロックの選択~\cite{yu2023featurenorm}や, 自己回帰モデルの尤度との比較~\cite{umapathi2023shaken}に使われてきた. ネットワークの前半を別のものに替えてつなぐ実験は, 表現の比較に使われてきた~\cite{lenc2015equivariance}. 本論文は, 替えてよい部分と, 替えてはならない部分を見分けるために使う.
+
+\section{命題の証明}
+\label{app:proofs}
+\subsection{残る関係の数}
+\paragraph{命題\ref{prop:law}の証明.} 1つの関係をなす $r$ 個の部分を考える. 小片は, それぞれ独立に, 確率 $q$ で選ばれるとする. 小片を動かすとき, 組が残るのは, $r$ 個のどれも選ばれないときだけで, その確率は $(1-q)^r$ である. 失われる割合は $1-(1-q)^r$ になる. すべてを動かした $q=1$ のときの $p$ が $p_1$ なので, 式\eqref{eq:moved}を得る. もう1枚の小片に替えるとき, 組が残るのは, どれも選ばれない(確率 $(1-q)^r$)か, どれも選ばれ(確率 $q^r$), かつ, その関係がもう1枚の画像に残っていた(割合 $s$)ときだけである. この2つは同時には起きないので, 残る割合は和になり, 式\eqref{eq:mixed}を得る.
+
+(i) $s=1$ のとき, $r=1$ なら式\eqref{eq:mixed}の右辺は0である. $r>1$ なら $t^r$ は $t$ の狭義の凸関数なので
+\begin{equation}
+(1-q)^r+q^r\geq2\Bigl\{\frac{(1-q)+q}{2}\Bigr\}^{r}=2^{1-r}
+\label{eq:jensen}
+\end{equation}
+であり, 等号は $q=\frac{1}{2}$ のときに限る. 右辺の最大値は $1-2^{1-r}$ である.
+
+(ii) もう1枚そのもの($q=1$)では $\frac{p}{p_1}=1-s$ である. $q=\frac{1}{2}$ での値との差は
+\begin{equation}
+\bigl\{1-2^{-r}-s\,2^{-r}\bigr\}-(1-s)=2^{-r}\bigl\{(2^r-1)\,s-1\bigr\}
+\label{eq:half}
+\end{equation}
+なので, 正になるのは $s>\frac{1}{2^r-1}$ のときに限る. \hfill$\square$
+
+実験では, 64個の小片のうち, 決めた数だけを選ぶ. このとき, 組が残る確率は二項係数の比になるが, $r=3$ での $(1-q)^r$ との差は, 最大で0.007である. $p_1$ は, 5つの拡散モデルで0.73から0.81で, 1にはならない. 物差しの1の端は, 5通りに壊した画像の平均で決めていて, 小片を動かすのとは壊し方が違うためである.
+
+\subsection{画像1枚の見慣れなさ}
+広がりが $\lambda_k^{\,p}$ 倍のとき, $y_k^2$ が合計に占める割合を $q_{p,k}=\lambda_k^{\,p}/\sum_j\lambda_j^{\,p}$ とし, その割合での $\log\lambda_k$ の平均を
+\begin{equation}
+b_p=\sum_kq_{p,k}\log\lambda_k
+\label{eq:bp}
+\end{equation}
+とする. $b_p=b(x)$ となる $p$ を, 画像 $x$ の見慣れなさ $p(x)$ とする.
+\begin{proposition}[$b$ の意味]
+\label{prop:b}
+$\lambda_k$ がすべて等しい場合を除いて, 次が成り立つ.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=1pt,topsep=2pt,parsep=0pt]
+\item $b_p$ は $p$ とともに増え続ける. $b$ の値は, 見慣れなさ $p$ を1つに決める.
+\item 割合 $q_1,\ldots,q_K$ のうち, $\log\lambda_k$ の平均が $b_p$ で, 偏りの最も少ないもの(エントロピーが最大のもの)は $q_{p,k}$ である. 平均してどれだけの関係が失われているかのほかに何の偏りもなければ, 広がりは $\lambda_k^{\,p}$ に比例する.
+\item 位置が, 共分散行列
+\begin{equation}
+\Sm_p=\Sm^{1/2}\,\exp(p\,\Hm)\,\Sm^{1/2}
+\label{eq:path}
+\end{equation}
+の定数倍をもつ正規分布に従うとき, $y$ の向きだけを使って $p=0$ を $p>0$ から見分ける検定のうち, $p=0$ の近くで検出力が最も速く上がるのは, $b$ が大きいときに分布外とする検定である.
+\end{enumerate}
+\end{proposition}
+$\Sm_p$ は, $p$ が0から1まで動くとき, $\Sm$ と $\Cm$ を結ぶ道になる. 座標の取り方によらない距離で測ったときの, 共分散行列の空間での最短の道である~\cite{pennec2006riemannian,bhatia2007pdm}.
+
+\paragraph{証明.} (i) $b_p$ を $p$ で微分すると, 割合 $q_{p,k}$ での $\log\lambda_k$ の分散になる.
+\begin{equation}
+\frac{d b_p}{dp}=\sum_k q_{p,k}\,(\log\lambda_k-b_p)^2
+\label{eq:dbp}
+\end{equation}
+$\lambda_k$ がすべて等しい場合を除いて正なので, $b_p$ は増え続ける. $p$ を小さくしていくと $\log\lambda_k$ の最小値に, 大きくしていくと最大値に近づく. $b(x)$ は $\log\lambda_k$ を画像の割合で平均した数なので, この2つの間にあり, $b_p=b(x)$ となる $p$ がただ1つ決まる.
+
+(ii) 割合 $q_k$ が, 合計が1で, $\log\lambda_k$ の平均が $b_p$ であるとする. 割合が違うときのカルバック・ライブラー情報量は正なので
+\begin{equation}
+-\sum_k q_k\log q_k\leq-\sum_k q_k\log q_{p,k}
+\label{eq:gibbs}
+\end{equation}
+である. 等号は, $q_k$ が $q_{p,k}$ に等しいときに限る. $\log q_{p,k}$ は, $p\log\lambda_k$ から定数 $\log\sum_j\lambda_j^{\,p}$ を引いたものなので, 右辺は $\log\sum_j\lambda_j^{\,p}-p\,b_p$ であり, $q_k$ の選び方によらない. これは $q_{p,k}$ のエントロピーに等しい.
+
+(iii) $x$ が共分散行列 $c\,\Sm_p$ の正規分布に従うとき, 座標 $y$ の共分散行列は $c\exp(p\Hm)$ である. $y$ の向き $e=y/|y|$ の確率密度は, 角度中心ガウス分布と呼ばれるもので~\cite{tyler1987angular}, 固有ベクトルの方向の成分を $e_1,\ldots,e_K$ とすると, $p$ によらない定数を除いて
+\begin{equation}
+f_p(e)=\Bigl(\prod_k\lambda_k^{-p/2}\Bigr)\Bigl(\sum_k\lambda_k^{-p}\,e_k^2\Bigr)^{-K/2}
+\label{eq:acg}
+\end{equation}
+である. 定数 $c$ には左右されない. $e_k^2$ の合計は1なので, $\log f_p(e)$ を $p$ で微分して $p=0$ とおくと
+\begin{equation}
+\frac{\partial}{\partial p}\log f_p(e)\Big|_{p=0}=\frac{K}{2}\Bigl(b(x)-\frac{1}{K}\sum_k\log\lambda_k\Bigr)
+\label{eq:scorefn}
+\end{equation}
+となる. 有意水準が同じ検定のうち, $p=0$ での検出力の傾きが最も大きいのは, この微分が大きいときに $p=0$ を棄却する検定である(ネイマン・ピアソンの補題). 右辺は $b(x)$ の1次式なので, $b(x)$ が大きいときに分布外とする検定になる. 向きの分布は, 広がりが楕円の形をした分布ならばどれでも同じなので, 正規分布でなくても成り立つ. \hfill$\square$
+
+\subsection{原点と単位に左右されない距離}
+\begin{proposition}[距離の形]
+\label{prop:metric}
+位置 $x$ と長さ $\tau>0$ の組の空間に, なめらかな長さの測り方(リーマン計量)を入れる. 位置をずらす, 回す, 裏返す, 位置と $\tau$ を同じ定数倍する, のどれをしても長さが変わらないならば, ごく短い長さの2乗は, 正の定数 $c_1$, $c_2$ を使って
+\begin{equation}
+\frac{c_1\,|dx|^2+c_2\,d\tau^2}{\tau^2}
+\label{eq:metric}
+\end{equation}
+と表せるものに限られる. 式\eqref{eq:rho}は, $c_1=c_2=1$ のときの距離である.
+\end{proposition}
+\paragraph{証明.} ずらしても長さが変わらないので, 係数は $\tau$ だけで決まる. 回しても裏返しても変わらないので, $dx$ の係数は方向によらず, $dx$ と $d\tau$ の積の項はない. 定数倍しても変わらないので, 係数は $\tau^{-2}$ に比例する. \hfill$\square$
+
+$\tau$ は $x$ の空間で測った長さなので, 重みを同じ($c_1=c_2$)にする. これは, 双曲空間の上半空間モデルである~\cite{cannon1997hyperbolic}.
+
+\section{位置と, 見慣れなさの計算}
+\label{app:axes}
+\paragraph{チャネルを表す2つの数.} 1つのチャネルの値の広がりを, 平均 $m$ と標準偏差 $s$ で表す. 中心と長さの組である. 組 $(m,s)$ と $(m',s')$ の距離に, 値に定数を足しても掛けても変わらないことを求めると, 命題\ref{prop:metric}の1次元の場合により, 双曲平面の距離になり, ごく短い長さの2乗は $(dm^2+ds^2)/s^2$ になる. 式\eqref{eq:u}と式\eqref{eq:w}の座標に移すと
+\begin{equation}
+\frac{dm^2+ds^2}{s^2}=du^2+\cosh^2u\;dw^2
+\label{eq:fermi}
+\end{equation}
+となる. 実際の特徴マップでは $|m|$ は $s$ より小さいことが多く, $\cosh^2u$ の学習画像での中央値は, 5つのモデルで1.05から1.18である. そこで $\cosh^2u$ を1とみなし, $u$ と $w$ の差をそのまま使う. $u$, $w$ をほかの数に替えたときの値を, 表\ref{tab:choice}に示す.
+
+\paragraph{位置の4つの部分と, 信号のある軸.} 位置は, エンコーダの $u$, エンコーダの $w$, デコーダの $u$, デコーダの $w$ の4つの部分からなる. 部分ごとに, $N$ 枚の学習画像の位置から平均を引いて並べた行列をつくり, その短い辺と長い辺の比を $\beta$ とする. 残すのは, 特異値が, 特異値の中央値の $\omega(\beta)$ 倍を超える軸である~\cite{gavish2014threshold}.
+\begin{equation}
+\omega(\beta)=\frac{1}{\sqrt{\mu_\beta}}\sqrt{2(\beta+1)+\frac{8\beta}{\beta+1+\sqrt{\beta^2+14\beta+1}}}
+\label{eq:omega}
+\end{equation}
+$\mu_\beta$ は, マルチェンコ・パストゥール分布の中央値で, $\beta$ だけで決まる. 選ぶ数はない. 残るのは軸の26\%から34\%で, その数 $K$ を表\ref{tab:models}に示す. 残した軸は, 位置の分散の88\%以上を占める. $K$ は学習画像の枚数 $N$ よりもずっと小さいので, 以下の行列は, 正則化せずに, そのまま逆にできる. 軸の数を半分や2倍にしても, 値はほとんど変わらない(表\ref{tab:choice}).
+
+\paragraph{共分散行列と, 広がりの測り方.} $\Cm$ は, 画像ごとに, 5通りに壊した位置の平均をとったものの共分散行列である. はみ出した部分は反対側に回し, 並べ替えは画像によらず共通の1通りとする. 集合の広がりは, 画像ごとに $y_k^2$ をその合計で割って大きさをそろえ, 集合で平均して測る. SVHN のモデルでは, $8\times8$ の段のエンコーダ側のブロックが1つしかないので, そのあとで場所を並べ替えても, エンコーダの部分は動かない.
+
+\paragraph{学習画像の見慣れなさ.} 学習画像の $b$ は, その画像を除いた残りの $n=N-1$ 枚から求めた $\Sm$ と $\Cm$ による. 除かずに求めると, 学習画像だけが見慣れて見え, 枚数の比較が公平でなくなる. 画像の座標を $y$, その画像を壊した位置の座標を $c$ とする. $\mathbf{\Lambda}$ を, $\lambda_k$ を並べた対角行列とすると, 残りの画像の2つの共分散行列は, 座標 $y$ では, 共通の定数倍を除いて $\mathbf{I}-\frac{1}{n}yy^{\top}$ と $\mathbf{\Lambda}-\frac{1}{n}cc^{\top}$ になる. $e=y/|y|$, $a=(1-|y|^2/n)^{-1/2}-1$ とおくと, 1つめの行列の逆平方根は, 定数倍を除いて $\mathbf{I}+a\,ee^{\top}$ なので, この画像の $b$ は $e^{\top}(\log\mathbf{L})\,e$ になる.
+\begin{equation}
+\mathbf{L}=(\mathbf{I}+a\,ee^{\top})\bigl(\mathbf{\Lambda}-\tfrac{1}{n}cc^{\top}\bigr)(\mathbf{I}+a\,ee^{\top})
+\label{eq:L}
+\end{equation}
+行列の対数は, 逆行列の積分で表せる.
+\begin{equation}
+\log\mathbf{L}=\int_0^{\infty}\Bigl\{\frac{1}{1+t}\,\mathbf{I}-(\mathbf{L}+t\,\mathbf{I})^{-1}\Bigr\}\,dt
+\label{eq:logL}
+\end{equation}
+$\mathbf{L}$ は, 対角行列に階数3の行列を足したものなので, 逆行列は $3\times3$ の行列の逆行列から求まる. $t$ を $e^{\xi}$ と置き換え, $\xi$ を等間隔にとって和にすると, 積分は丸め誤差の範囲で正確に求まる. 5万枚の学習画像でも, 数秒で終わる. 判定する画像が学習画像と同じ分布に従うなら, 式\eqref{eq:score}の割合 $\frac{1+n_p(x)}{1+N}$ の中央値は0.5になる. 分布内のテスト画像での中央値は, 本論文の18個のモデルで0.30から0.59である.
+
+\section{近さの計算}
+\label{app:growth}
+\paragraph{並びを壊したときに動く長さ.} 壊したときの動きは, 壊していない画像の位置からおおよそ決まり~\cite{lenc2015equivariance}
+\begin{equation}
+x_\Bm-x\approx\Mm_\Bm\,x+a_\Bm
+\label{eq:linear}
+\end{equation}
+と, 位置の1次式で表せる. $x_\Bm$ は, 壊し方 $\Bm$ で壊したときの位置である. 行列 $\Mm_\Bm$ とベクトル $a_\Bm$ は, 学習画像から最小2乗法で求める. 右辺の長さを, 位置の4つの部分のそれぞれで求め, 5通りの壊し方で幾何平均したものを\term{振れ幅} $\tau(x)$ とする. SVHN のモデルで動かないエンコーダの部分は, その壊し方の幾何平均から除く. 座標 $y$ では, 学習画像の平均は0, 共分散行列は単位行列なので, 最小2乗解は, $y$ と動きの共分散になり, 逆行列を計算しなくてよい. $i$ 番目の学習画像を除いて求め直した式の, その画像での誤差は, 除かずに求めた式の誤差を $1-h_i$ で割ったものである. $h_i=(1+|y_i|^2)/N$ で, $y_i$ はその画像の座標である. 学習画像の振れ幅は, 求め直した式の値から計算する. 判定する画像と同じ条件にするためである.
+
+求め直した式で説明できない割合は, 動きの2乗の, CIFAR-10 で15\%, SVHN で22\%, CelebA で8\%, ImageNet-64 で22\%, FashionMNIST で4\%である(5通りの平均). この中には, 無作為な並べ替えによる, 原理的に当てられないゆらぎも含まれる. 壊して測った振れ幅との順位相関は, 分布外の38の集合では, 中央値で0.89である.
+
+\paragraph{近くの枚数の見積もり.} 2枚の画像の距離 $\rho(x,x')$ は, 4つの部分のそれぞれで式\eqref{eq:rho}によって求めた距離の2乗を平均し, 平方根をとったものとする. 学習画像から無作為に選んだ $n$ 枚のうち, $x$ に最も近いものまでの距離を $\rho_n(x)$ とする. $x$ から距離 $\rho$ 以内にいる学習画像の枚数が $e^{d\rho}$ に比例して増えるなら, $x$ の近くの枚数の対数は, $n$ をどう選んでも, 定数を除いて $-\log n-d\,\rho_n(x)$ と見積もれる. どの $n$ を使うかは測る側の都合なので, 1枚から $N$ 枚まで, 2倍ずつ増やしながら平均する.
+\begin{equation}
+\bar\rho(x)=\frac{1}{J+1}\sum_{j=0}^{J}\rho_{2^j}(x)
+\label{eq:mean}
+\end{equation}
+$J$ は $\log_2N$ を切り上げた整数である. 無作為な順に並べた学習画像までの距離から, 隣どうしの小さいほうを残すことを繰り返せば, すべての $j$ について一度に求まる.
+
+枚数が $e^{d\rho}$ に比例して増えるなら, $k$ 番目に近い学習画像までの距離の平均は, $\frac{1}{d}\log k$ だけ伸びていく. 学習画像について, 自身を除いて測ると, 近いところの増え方は指数関数に近く, 遠くなるにつれて鈍る(図\ref{fig:growth}). 式\eqref{eq:mean}の平均は近い画像を重くみるので, $d$ は, 最も近い2枚のあいだの伸びから決める~\cite{facco2017twonn}. この伸びの平均は $\frac{1}{d}$ なので
+\begin{equation}
+d=\frac{1}{\langle\rho_{(2)}-\rho_{(1)}\rangle}
+\label{eq:d}
+\end{equation}
+とする. $\rho_{(1)}$, $\rho_{(2)}$ は, 最も近い学習画像と2番目に近い学習画像までの距離, $\langle\,\cdot\,\rangle$ は, もっている学習画像のすべてについての平均である.
+\begin{figure}[htbp]\centering
+\figinput{fig_growth}
+\caption{\textbf{学習画像の枚数の増え方.} 学習画像1000枚から見た, $k$ 番目に近い学習画像までの距離の平均(紺). 自身は除く. 破線は, 最も近い2枚から決めた傾き $d$ の直線.}
+\label{fig:growth}
+\end{figure}
+
+\section{寄りの計算}
+\label{app:way}
+並びを壊すと, 反応そのものも弱まる. チャネルの値が, 平均から最も離れた所でどれだけ離れているかを測り, その対数を, 通ったブロックのそれぞれで平均して並べたベクトルを, 強さ $z(x)$ とする. 学習画像の $z$ の平均を $\mu$, 共分散行列を $\Vm$, 縦と横を入れ替えた学習画像の平均を $\mu_\Tm$ とし, 関係を失った側への寄りを, 2つの集まりを最もよく分ける1次式で測る.
+\begin{equation}
+\ell(x)=(\mu_\Tm-\mu)^{\!\top}\,\Vm^{-1}\,z(x)
+\label{eq:way}
+\end{equation}
+\begin{figure}[htbp]\centering
+\figinput{fig_way}
+\caption{\textbf{並びを壊すと, $8\times8$ の段から先の反応が弱まる.} 赤：学習画像の縦と横を入れ替えたときの, ブロックごとの強さの変化. 灰：壊していない分布外の集合の, 分布内のテスト画像との差. 評価の画像, 乱数の種1つ.}
+\label{fig:way}
+\end{figure}
+
+縦と横を入れ替えた学習画像では, $8\times8$ の段の前のブロックの強さの変化は4\%以下で, 読む最後のブロックでは5\%から37\%弱まる(図\ref{fig:way}の赤). 分布外の集合の強さと, 分布内のテスト画像の強さの差は(灰), 壊していないのに, 同じ向きをもつことが多い. 学習画像の共分散で測った2つの向きの余弦は, 38組のうち37組で正で, 平均は0.67である.
+
+\paragraph{3つの枚数の関係.} 式\eqref{eq:score}は, 3つの珍しさを独立とみなして, 対数を足している. 実際には, 3つは同じ反応から読んだ数であり, 分布内のテスト画像の中での順位相関は, 最も大きいもので0.85ある. 独立でないときに和が最もよい組み合わせとは限らないが, 重みを変えても値はほとんど動かない(表\ref{tab:choice}). もっておく数は, 学習画像が5万枚でも, 半精度で最大0.4\,GB である.

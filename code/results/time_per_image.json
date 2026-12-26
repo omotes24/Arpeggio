@@ -1,0 +1,521 @@
+{
+ "GPU": "NVIDIA GeForce RTX 2080 Ti",
+ "edmc10": {
+  "CFS": {
+   "200": {
+    "median": 0.60431,
+    "smallest": 0.59631
+   },
+   "400": {
+    "median": 0.59561,
+    "smallest": 0.58758
+   },
+   "800": {
+    "median": 0.59876,
+    "smallest": 0.58779
+   },
+   "1600": {
+    "median": 0.5994,
+    "smallest": 0.59052
+   }
+  },
+  "CFS-kNN": {
+   "200": {
+    "median": 0.63011,
+    "smallest": 0.62323
+   },
+   "400": {
+    "median": 0.61614,
+    "smallest": 0.60876
+   },
+   "800": {
+    "median": 0.61651,
+    "smallest": 0.60647
+   },
+   "1600": {
+    "median": 0.61466,
+    "smallest": 0.60761
+   }
+  },
+  "Arpeggio": {
+   "200": {
+    "median": 0.06686,
+    "smallest": 0.0661
+   },
+   "400": {
+    "median": 0.06003,
+    "smallest": 0.0593
+   },
+   "800": {
+    "median": 0.05618,
+    "smallest": 0.05525
+   },
+   "1600": {
+    "median": 0.05392,
+    "smallest": 0.05321
+   }
+  },
+  "without waves": {
+   "200": {
+    "median": 0.1236,
+    "smallest": 0.12084
+   },
+   "400": {
+    "median": 0.11588,
+    "smallest": 0.11446
+   },
+   "800": {
+    "median": 0.1117,
+    "smallest": 0.11001
+   },
+   "1600": {
+    "median": 0.10935,
+    "smallest": 0.10828
+   }
+  },
+  "without the small eye": {
+   "200": {
+    "median": 0.49266,
+    "smallest": 0.47935
+   },
+   "400": {
+    "median": 0.47903,
+    "smallest": 0.46676
+   },
+   "800": {
+    "median": 0.47194,
+    "smallest": 0.46171
+   },
+   "1600": {
+    "median": 0.46623,
+    "smallest": 0.45765
+   }
+  },
+  "its pass": {
+   "200": {
+    "median": 0.47214,
+    "smallest": 0.46101
+   },
+   "400": {
+    "median": 0.4594,
+    "smallest": 0.44862
+   },
+   "800": {
+    "median": 0.45362,
+    "smallest": 0.44435
+   },
+   "1600": {
+    "median": 0.44771,
+    "smallest": 0.44005
+   }
+  }
+ },
+ "l6svhn": {
+  "CFS": {
+   "200": {
+    "median": 0.1568,
+    "smallest": 0.15248
+   },
+   "400": {
+    "median": 0.1436,
+    "smallest": 0.14053
+   },
+   "800": {
+    "median": 0.13869,
+    "smallest": 0.13537
+   },
+   "1600": {
+    "median": 0.13519,
+    "smallest": 0.13346
+   }
+  },
+  "CFS-kNN": {
+   "200": {
+    "median": 0.18738,
+    "smallest": 0.18422
+   },
+   "400": {
+    "median": 0.16854,
+    "smallest": 0.16472
+   },
+   "800": {
+    "median": 0.15981,
+    "smallest": 0.15674
+   },
+   "1600": {
+    "median": 0.15339,
+    "smallest": 0.15106
+   }
+  },
+  "Arpeggio": {
+   "200": {
+    "median": 0.09818,
+    "smallest": 0.09648
+   },
+   "400": {
+    "median": 0.09137,
+    "smallest": 0.08953
+   },
+   "800": {
+    "median": 0.08692,
+    "smallest": 0.08501
+   },
+   "1600": {
+    "median": 0.08418,
+    "smallest": 0.08291
+   }
+  },
+  "without waves": {
+   "200": {
+    "median": 0.17528,
+    "smallest": 0.16822
+   },
+   "400": {
+    "median": 0.16262,
+    "smallest": 0.15875
+   },
+   "800": {
+    "median": 0.15673,
+    "smallest": 0.15325
+   },
+   "1600": {
+    "median": 0.15145,
+    "smallest": 0.14976
+   }
+  },
+  "without the small eye": {
+   "200": {
+    "median": 0.15548,
+    "smallest": 0.15153
+   },
+   "400": {
+    "median": 0.14387,
+    "smallest": 0.13981
+   },
+   "800": {
+    "median": 0.13831,
+    "smallest": 0.13508
+   },
+   "1600": {
+    "median": 0.13317,
+    "smallest": 0.13133
+   }
+  },
+  "its pass": {
+   "200": {
+    "median": 0.14565,
+    "smallest": 0.13941
+   },
+   "400": {
+    "median": 0.13217,
+    "smallest": 0.12906
+   },
+   "800": {
+    "median": 0.12695,
+    "smallest": 0.1238
+   },
+   "1600": {
+    "median": 0.1221,
+    "smallest": 0.12084
+   }
+  }
+ },
+ "dpceleba": {
+  "CFS": {
+   "200": {
+    "median": 0.33542,
+    "smallest": 0.32963
+   },
+   "400": {
+    "median": 0.32379,
+    "smallest": 0.31808
+   },
+   "800": {
+    "median": 0.31732,
+    "smallest": 0.31086
+   },
+   "1600": {
+    "median": 0.31441,
+    "smallest": 0.30924
+   }
+  },
+  "CFS-kNN": {
+   "200": {
+    "median": 0.36185,
+    "smallest": 0.35628
+   },
+   "400": {
+    "median": 0.34428,
+    "smallest": 0.33876
+   },
+   "800": {
+    "median": 0.33473,
+    "smallest": 0.32938
+   },
+   "1600": {
+    "median": 0.33029,
+    "smallest": 0.32458
+   }
+  },
+  "Arpeggio": {
+   "200": {
+    "median": 0.07408,
+    "smallest": 0.07211
+   },
+   "400": {
+    "median": 0.06422,
+    "smallest": 0.06296
+   },
+   "800": {
+    "median": 0.06046,
+    "smallest": 0.05919
+   },
+   "1600": {
+    "median": 0.05789,
+    "smallest": 0.05685
+   }
+  },
+  "without waves": {
+   "200": {
+    "median": 0.13582,
+    "smallest": 0.13412
+   },
+   "400": {
+    "median": 0.12448,
+    "smallest": 0.12195
+   },
+   "800": {
+    "median": 0.11857,
+    "smallest": 0.11656
+   },
+   "1600": {
+    "median": 0.11621,
+    "smallest": 0.11456
+   }
+  },
+  "without the small eye": {
+   "200": {
+    "median": 0.2578,
+    "smallest": 0.25221
+   },
+   "400": {
+    "median": 0.24718,
+    "smallest": 0.24152
+   },
+   "800": {
+    "median": 0.23974,
+    "smallest": 0.23556
+   },
+   "1600": {
+    "median": 0.23684,
+    "smallest": 0.2326
+   }
+  },
+  "its pass": {
+   "200": {
+    "median": 0.24171,
+    "smallest": 0.23652
+   },
+   "400": {
+    "median": 0.23137,
+    "smallest": 0.2253
+   },
+   "800": {
+    "median": 0.22427,
+    "smallest": 0.21978
+   },
+   "1600": {
+    "median": 0.2221,
+    "smallest": 0.21775
+   }
+  }
+ },
+ "in64": {
+  "CFS": {
+   "200": {
+    "median": 1.4564,
+    "smallest": 1.43614
+   },
+   "400": {
+    "median": 1.45402,
+    "smallest": 1.43436
+   }
+  },
+  "CFS-kNN": {
+   "200": {
+    "median": 1.48283,
+    "smallest": 1.4722
+   },
+   "400": {
+    "median": 1.47372,
+    "smallest": 1.46207
+   }
+  },
+  "Arpeggio": {
+   "200": {
+    "median": 0.17867,
+    "smallest": 0.17833
+   },
+   "400": {
+    "median": 0.17231,
+    "smallest": 0.17185
+   },
+   "800": {
+    "median": 0.16105,
+    "smallest": 0.15948
+   },
+   "1600": {
+    "median": 0.15721,
+    "smallest": 0.15587
+   }
+  },
+  "without waves": {
+   "200": {
+    "median": 0.34638,
+    "smallest": 0.34482
+   },
+   "400": {
+    "median": 0.33676,
+    "smallest": 0.3353
+   },
+   "800": {
+    "median": 0.33555,
+    "smallest": 0.33263
+   },
+   "1600": {
+    "median": 0.32366,
+    "smallest": 0.32093
+   }
+  },
+  "without the small eye": {
+   "200": {
+    "median": 0.91291,
+    "smallest": 0.89052
+   },
+   "400": {
+    "median": 0.90105,
+    "smallest": 0.88027
+   }
+  },
+  "its pass": {
+   "200": {
+    "median": 0.88769,
+    "smallest": 0.86895
+   },
+   "400": {
+    "median": 0.87588,
+    "smallest": 0.85882
+   }
+  }
+ },
+ "fmnist": {
+  "CFS": {
+   "200": {
+    "median": 0.12648,
+    "smallest": 0.11889
+   },
+   "400": {
+    "median": 0.11208,
+    "smallest": 0.11003
+   },
+   "800": {
+    "median": 0.10809,
+    "smallest": 0.1051
+   },
+   "1600": {
+    "median": 0.10257,
+    "smallest": 0.10143
+   }
+  },
+  "CFS-kNN": {
+   "200": {
+    "median": 0.14302,
+    "smallest": 0.14094
+   },
+   "400": {
+    "median": 0.12817,
+    "smallest": 0.12589
+   },
+   "800": {
+    "median": 0.12202,
+    "smallest": 0.11947
+   },
+   "1600": {
+    "median": 0.11505,
+    "smallest": 0.11353
+   }
+  },
+  "Arpeggio": {
+   "200": {
+    "median": 0.07592,
+    "smallest": 0.07095
+   },
+   "400": {
+    "median": 0.05045,
+    "smallest": 0.04787
+   },
+   "800": {
+    "median": 0.04592,
+    "smallest": 0.04488
+   },
+   "1600": {
+    "median": 0.04371,
+    "smallest": 0.04323
+   }
+  },
+  "without waves": {
+   "200": {
+    "median": 0.12756,
+    "smallest": 0.11597
+   },
+   "400": {
+    "median": 0.07869,
+    "smallest": 0.07452
+   },
+   "800": {
+    "median": 0.06969,
+    "smallest": 0.06852
+   },
+   "1600": {
+    "median": 0.06638,
+    "smallest": 0.0655
+   }
+  },
+  "without the small eye": {
+   "200": {
+    "median": 0.16317,
+    "smallest": 0.15639
+   },
+   "400": {
+    "median": 0.14436,
+    "smallest": 0.14101
+   },
+   "800": {
+    "median": 0.13896,
+    "smallest": 0.13662
+   },
+   "1600": {
+    "median": 0.13443,
+    "smallest": 0.13294
+   }
+  },
+  "its pass": {
+   "200": {
+    "median": 0.14369,
+    "smallest": 0.14273
+   },
+   "400": {
+    "median": 0.12958,
+    "smallest": 0.12749
+   },
+   "800": {
+    "median": 0.12509,
+    "smallest": 0.12298
+   },
+   "1600": {
+    "median": 0.12016,
+    "smallest": 0.11861
+   }
+  }
+ }
+}

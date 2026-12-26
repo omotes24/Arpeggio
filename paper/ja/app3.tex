@@ -1,0 +1,349 @@
+% app3.tex -- 付録K-P: 見慣れなさの値, 見慣れなさの実験, 先行手法, ほかの生成モデル, 保存の跡, すべての値, 計算の全体
+\section{見慣れなさの値}
+\label{app:law}
+\paragraph{測り方.} 画像ごとに $y_k^2$ をその合計で割り, 集合で平均した割合を $w_k$, 分布内のテスト画像でのものを $w_{0,k}$ とする. $\log(w_k/w_{0,k})$ を縦軸, $\log\lambda_k$ を横軸にとり, $K$ 本の軸を同じ重みで数えて直線を当てはめたときの傾きが $p$, 決定係数が $R^2$ である. 「説明」は, $w_k$ と $w_{0,k}$ のカルバック・ライブラー情報量のうち, 見慣れなさで説明できる割合である. $w_{0,k}\lambda_k^p$ に比例し, $\log\lambda_k$ の平均が $w_k$ と等しい割合を $w_{p,k}$ とすると, 情報量は, $w_k$ から $w_{p,k}$ までと, $w_{p,k}$ から $w_{0,k}$ までの2つの和に分かれる. 「説明」は, 後者の割合である. 集合ごとの値を表\ref{tab:law}に, 5つのモデルのグラフを図\ref{fig:lawall}に示す. グラフは, 隣り合う $\lambda_k$ の軸を同じ本数ずつ24組にまとめ, 組ごとの平均で描いた.
+\begin{table}[htbp]
+\caption{分布外の集合の見慣れなさ. $p$：広がりの傾き. $R^2$：決定係数. 説明：分布内との違いのうち, $p$ で説明できる割合(\%). $p(x)$：画像ごとの見慣れなさの中央値. 評価の画像, 乱数の種1つ.}
+\label{tab:law}
+\centering\fontsize{7.6}{9.4}\selectfont\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}[t]{@{}llcccc@{}}\toprule
+分布内 & 分布外 & $p$ & $R^2$ & 説明 & $p(x)$\\\midrule
+\inputrows{tab_law_a}\bottomrule
+\end{tabular}\hfill\begin{tabular}[t]{@{}llcccc@{}}\toprule
+分布内 & 分布外 & $p$ & $R^2$ & 説明 & $p(x)$\\\midrule
+\inputrows{tab_law_b}\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\figinput{fig_law}
+\caption{\textbf{5つのモデルでの広がりの変わり方.} 見方は図\ref{fig:law}(b)と同じ. 紺は, 並びを壊した学習画像で, 定義により傾きは1である. 数値は, 濃い線の集合の $p$.}
+\label{fig:lawall}
+\end{figure}
+\paragraph{学習画像の枚数.} $\Sm$ と $\Cm$ を求める学習画像を5万枚から1万枚に減らすと, 決定係数の中央値は0.85から0.81に, 傾き $p$ はもとの86\%(中央値)になる. 枚数が少ないと, 推定のゆらぎの分だけ $\lambda_k$ の広がりが大きくなり, 傾きが小さく見える.
+
+\paragraph{ほかの生成モデル.} 測り方は同じで, 学習画像は, 高い解像度のモデルでは1万枚である. グラフを図\ref{fig:law2}に, 値を表\ref{tab:lawother}に示す.
+\begin{figure}[htbp]\centering
+\figinput{fig_law2}
+\caption{\textbf{ほかの生成モデルでも, 見慣れなさは1つの数で表せる.} 見方は図\ref{fig:lawall}と同じ. ADM は $256\times256$ の画素, EDM2-XS は $512\times512$ の画像の潜在変数, DiT は $256\times256$ の画像の潜在変数を扱う拡散モデルである.}
+\label{fig:law2}
+\end{figure}
+\begin{table}[htbp]
+\caption{ほかの生成モデルでの見慣れなさ. $p$：傾きの範囲. $R^2$, 説明(\%)：集合の中央値.}
+\label{tab:lawother}
+\centering\footnotesize\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}llcccc@{}}\toprule
+モデル & 分布内 & 分布外の集合 & $p$ & $R^2$ & 説明\\\midrule
+\inputrows{tab_law_other}\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{保存の仕方の違いは, 別の物差しに現れる.} 決定係数が0.7に届かない6組の多くは, ImageNet-64 に対する Places365, CelebA, SSB-hard のように, 小さい JPEG で配られている集合である. 同じ画像から読める別の量, たとえば軸に沿った学習画像の分散を横軸にすると, 決定係数は0.27にとどまる. 一方, 物差しの1の端を, 学習画像を $256\times256$ の JPEG で保存し直してから縮めたものに替えると(図\ref{fig:shore}, 表\ref{tab:lawjpeg}), 並びの物差しでは決定係数が0.32だった Places365 は, 0.87で直線に乗り, $p$ は0.80になる. 逆に, 大きいファイルから縮めた iNaturalist と NINCO の $p$ は, この物差しでは$-$0.03と0.05で, ほとんど0である. 物の種類の違いは並びの物差しに, 保存の仕方の違いは JPEG の物差しに現れる.
+\begin{figure}[htbp]\centering
+\figinput{fig_shore}
+\caption{\textbf{同じ集合を, 2つの物差しで測る.} ImageNet-64 のモデル. 見方は図\ref{fig:lawall}と同じで, 数値は $p$. 薄い線は, ほかの5集合. (a) 物差しの1の端は, 並びを壊した学習画像. (b) $256\times256$ の JPEG で保存してから縮めた学習画像.}
+\label{fig:shore}
+\end{figure}
+
+JPEG の物差しの端は, もとのファイルの中央を正方形に切り出し, 3次補間で $256\times256$ に縮め, 品質75の JPEG で保存してから $64\times64$ に縮めた学習画像である. Places365 の配布されているファイルと同じ大きさと品質である. 縮める手順は, 学習に使われた画像と同じで, 短い辺が128画素以上あるうちは $2\times2$ 画素の平均で縦横を半分にし, 最後に3次補間で短い辺を64画素にして, 中央を切り出す~\cite{karras2024edm2}. 信号のある軸は, 並びの物差しと同じである.
+\begin{table}[htbp]
+\caption{ImageNet-64 のモデルでの2つの物差し. 上の3集合は小さいファイルで, 下の4集合は大きいファイルで配られている.}
+\label{tab:lawjpeg}
+\centering\footnotesize\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & \multicolumn{2}{c}{並びの物差し} & \multicolumn{2}{c}{JPEG の物差し}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+分布外 & $p$ & $R^2$ & $p$ & $R^2$\\\midrule
+\inputrows{tab_law_jpeg}\bottomrule
+\end{tabular}
+\end{table}
+
+\section{見慣れなさの実験}
+\label{app:mech}
+\begin{figure}[htbp]\centering
+\figinput{fig_dose}
+\caption{\textbf{失わせた量は, 見慣れなさとして読み取れる.} 紺：分布内のテスト画像の $8\times8$ 個の小片のうち, 決めた割合を動かしてから, ネットワークに入れたときの見慣れなさ $p(x)$(中央値. 帯は四分位範囲). 右の赤：分布外の集合. 右の灰：分布内のテスト画像の濃淡の幅を, 0.75倍と0.5倍にしたもの(FashionMNIST では, 背景の黒は変えない). 各集合1000枚.}
+\label{fig:dose}
+\end{figure}
+\paragraph{画像1枚の見慣れなさと, 動かした小片の割合}(図\ref{fig:dose}){\bf .} 画像を $8\times8$ 個の格子に切り, 決めた割合の小片を無作為に選んで, その中で場所を入れ替える. 入れ替え方は, すべての画像に共通の1通りである. 分布外の集合が小片の何\%を入れ替えた画像にあたるかは, 図\ref{fig:dose}の紺の線を折れ線とみなして求めた. 中央値は35\%である. 38組のうち1組では, 見慣れなさの中央値が, すべての小片を入れ替えたときの値以上である. FashionMNIST で, 黒い背景も含めて画像の濃淡の幅を4分の3にすると, 背景が灰色になり, $p(x)$ は0.43になる. 分布内にない背景だからである.
+
+\paragraph{種類と見慣れなさ}(図\ref{fig:classes}){\bf .} CIFAR-100 はテスト画像1万枚のすべてを使った. それぞれのクラスが CIFAR-10 の学習画像にどれだけ似ているかを, 別のネットワークで測った. 画像を $224\times224$ に拡大して DINOv2 の ViT-B/14 に入れ, 画像全体を表すトークンの余弦類似度を, 学習画像5万枚のうち最も高い10枚で平均する. 100クラスの見慣れなさの中央値と, この類似度の順位相関は$-$0.43である(クラスを復元抽出するブートストラップ2000回による95\%信頼区間は$-$0.61から$-$0.24). 似ているクラスほど, 見慣れて見える. 見慣れなさの中央値と, クラスごとの AUROC の順位相関は0.94である. それぞれの集合で, 見慣れなさの小さい画像と大きい画像を図\ref{fig:gallery}に示す. CIFAR-10 のモデルでは, 分布外の集合でも, 車や船, 空や海の開けた風景のように, CIFAR-10 の画像によく写っているものの見慣れなさが小さい.
+\begin{figure}[htbp]\centering
+\figinput{fig_gallery}
+\caption{\textbf{見慣れなさの小さい画像と大きい画像.} それぞれの集合の評価の画像のうち, $p(x)$ が下位2\%のもの(左)と上位2\%のもの(右)から, 番号の若い順に9枚ずつ選んだ. 人の顔が写っている画像は除いた.}
+\label{fig:gallery}
+\end{figure}
+
+表\ref{tab:src}は, ImageNet-64 のモデルに, 別の出どころの画像を入れたときの値である. 画像は, Oxford-IIIT Pet~\cite{parkhi2012pets}, FGVC-Aircraft~\cite{maji2013aircraft}, STL-10~\cite{coates2011stl}, Food-101~\cite{bossard2014food}, Caltech-101~\cite{feifei2004caltech}, Flowers-102~\cite{nilsback2008flowers}, 文章を画像にした SST-2~\cite{radford2021clip}, GTSRB~\cite{stallkamp2012gtsrb}, MNIST, EuroSAT~\cite{helber2019eurosat}から1000枚ずつ選んだ. ImageNet に多い種類は見分けられず, ほとんどない種類ほど見分けやすい. 表\ref{tab:cross}は, 同じ画像を3つのモデルに入れたときの見慣れなさである. どのモデルでも, 自分が学習した種類の画像が最も見慣れている. 見慣れなさは, 画像だけでは決まらず, モデルが何を学習したかで決まる.
+\begin{table}[htbp]
+\begin{minipage}[t]{0.47\textwidth}
+\caption{ImageNet-64 のモデルに, 別の出どころの画像を入れたときの AUROC (\%). ノイズは規則の値の16倍. 乱数の種1つ.}
+\label{tab:src}
+\centering\fontsize{7.6}{9.4}\selectfont\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llcc@{}}\toprule
+画像の集合 & 写っているもの & \two{見慣れ}{なさだけ} & \method\\\midrule
+\inputrows{tab_src}\bottomrule
+\end{tabular}
+\end{minipage}\hfill\begin{minipage}[t]{0.49\textwidth}
+\caption{同じ画像を3つのモデルに入れたときの, 見慣れなさの中央値. 括弧内は, 見慣れなさだけで, モデルが学習した種類の画像と見分けたときの AUROC (\%).}
+\label{tab:cross}
+\centering\fontsize{7.6}{9.4}\selectfont\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lccc@{}}\toprule
+ & \multicolumn{3}{c}{入れた画像}\\\cmidrule(l){2-4}
+モデル & CIFAR-10 & SVHN & CelebA\\\midrule
+\inputrows{tab_cross}\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}
+
+\paragraph{画像だけから決まる量との関係.} 濃淡の幅(画素の値の標準偏差), PNG で圧縮した長さ, 隣り合う画素の差, 高い周波数の強さのどれも, 分布内のテスト画像の中での見慣れなさとの順位相関は, $-$0.12から0.05の間にある. それぞれの量の分布が分布内と分布外で同じになるように, 画像を選び直しても, 見慣れなさだけの平均 AUROC は95.3\%を下回らない(表\ref{tab:conf}).
+\begin{table}[htbp]
+\caption{画像だけから決まる量の分布を, 分布内と分布外でそろえたときの, 見慣れなさだけでの平均 AUROC (\%). 右端は\method での5つの平均. 乱数の種1つ.}
+\label{tab:conf}
+\centering\footnotesize\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+そろえた量 & CIFAR-10 & SVHN & CelebA & ImageNet-64 & FashionMNIST & 平均 & \method\\\midrule
+\inputrows{tab_conf}\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{すべての画像の小片を入れ替える.} 分布内, 分布外, 学習画像のすべてで, 小片の場所を同じように入れ替えると, 色や小片の中の模様は残るが, 並びは残らない. 見慣れなさだけの AUROC は, $8\times8$ 個の小片で84.8\%, $16\times16$ 個で83.9\%に下がる(表\ref{tab:shuf}).
+\begin{table}[htbp]
+\caption{すべての画像(分布内, 分布外, 学習画像)の小片の場所を同じように入れ替えたときの平均 AUROC (\%). 小片の中は変えない. 学習画像1万枚での値.}
+\label{tab:shuf}
+\centering\footnotesize\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+ & CIFAR-10 & SVHN & CelebA & ImageNet-64 & FashionMNIST & 平均\\\midrule
+\inputrows{tab_shuf}\bottomrule
+\end{tabular}
+\end{table}
+
+\section{先行手法の設定}
+\label{app:baselines}
+どの手法も, 本文と同じ5つのモデルに当てはめた. 分布の当てはめに使うのは, 分布内の画像だけである. 尤度(NLL)は確率流の常微分方程式を64段の Heun 法で解いて求め, IC はそこに PNG または JPEG2000 の圧縮長を足し, TT は学習画像の平均との差の絶対値で判定する. MSMA 型は, 等比に並べた20のノイズの大きさ(0.004から10)でのノイズ除去の残差の大きさを, DiffPath は決定的な10段の生成の逆過程の6つの統計量を, 混合ガウス分布で採点する. GEPC と EigenScore は, それぞれの公開された設定に従う. CFS は, 分布内だけによる基準で選んだエンコーダとデコーダの1ブロックずつの, チャネルごとの平均と標準偏差を, 対角ガウス分布(CFS)または標準化した特徴での10近傍(CFS-kNN)で採点する. 使う学習画像は\method と同じ5万枚である. CFS-kNN は, もつ学習画像を1万枚に減らすと, ImageNet-64 では62.9\%と, 5万枚のときより少し高くなるが, 5つの平均は88.1\%で, 結論は変わらない. CFS が加えるノイズは, 公開された設定の $\sigma=0.030$ である. 表\ref{tab:main}の上の段の時間は, 一度に判定する枚数を, メモリに収まる範囲で200, 400, 800, 1600と変え, 手法を交互に9回ずつ測ったうちの最小の値を, 5つのモデルで平均したものである. どの手法も, ブロックの中の小さな演算を1つにまとめ(\texttt{torch.compile}), 読む最後のブロックで計算を止める. 画像と学習画像を比べる計算も含む. モデルごとの値を表\ref{tab:time}に示す. CFS が読むブロックはモデルごとに選ばれていて, FashionMNIST では手前のブロックで止まる. 小さな目と, 波の積による畳み込み(付録\ref{app:small})は, \method だけに使っている.
+
+\paragraph{1つのモデルを共有するベンチマーク.} DiffPath, GEPC, CFS は, それぞれの論文では, 分布内のデータセットによらない1つの拡散モデルで評価されている. 表\ref{tab:main}では, どの手法にも分布内のデータセットで学習したモデルを使うので, 値は公表された表のものとは異なる. 1つのモデルを共有したときの値を, 公表された値と並べて表\ref{tab:shared}に示す. 段より前の層は替えていない. \method は, CIFAR-10 のモデルでは CFS-kNN を上回り, CelebA のモデルでは同じ程度である. この設定では, 分布内の画像が, ネットワークの見慣れたものとは限らない(\ref{sec:disc}節).
+\begin{table}[htbp]
+\caption{1つの拡散モデルを, CIFAR-10, SVHN, CelebA の3つの分布内データセットに共通に使うベンチマーク. 分布外は, ほかの2つと CIFAR-100, Textures で, 12組の平均 AUROC (\%). 「公表値」は各論文の表の値, 「再現」は同じ重みと画像で本研究が計算した値で, 太字はその列の最良. $^{*}$は Textures を除く9組の平均. \method の乱数の種は, CelebA のモデルで3つ, CIFAR-10 のモデルで1つ.}
+\label{tab:shared}
+\centering\footnotesize\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lcccc}\toprule
+ & \multicolumn{2}{c}{CelebA のモデル} & \multicolumn{2}{c}{CIFAR-10 のモデル}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+手法 & 公表値 & 再現 & 公表値 & 再現\\\midrule
+\inputrows{tab_shared}\bottomrule
+\end{tabular}
+\end{table}
+
+\section{ほかのモデルの設定}
+\label{app:gen}
+表\ref{tab:other}の生成モデルの構成を表\ref{tab:gen}に示す. 手法の形と定数は主な実験と同じである.
+
+\paragraph{高い解像度.} ADM~\cite{dhariwal2021adm}の2つと EDM2-XS~\cite{karras2024edm2}は, 公開されている重みを使った. 分布外の集合は, ImageNet では OpenOOD v1.5 の, 分布に近い2つ(SSB-hard, NINCO)と遠い3つ(iNaturalist, Textures, OpenImage-O), LSUN~\cite{yu2015lsun}の寝室ではほかの6種類の部屋の画像である. SSB-hard の画像は短い辺が224画素以下で, $256^2$ の ADM に入れるには, 拡大しなければならない. 分布内の画像は縮小されるので, 拡大のぼけだけで見分けられてしまう. そこで, ADM の評価からは SSB-hard を除いた.
+
+\paragraph{Transformer.} DiT-XL/2~\cite{peebles2023dit}と U-ViT-S/2~\cite{bao2023uvit}は, 公開されている重みを使った. DiT の条件は, クラスなしを表す埋め込みとする. すべてのブロックの解像度が同じなので, 最後のブロックまで計算し, 全ブロックを読む. 自己注意も, トークンごとの変換も, トークンを並べ替えてから計算しても, 計算してから並べ替えても同じなので, 途中のトークンを並べ替えても, チャネルの平均も, 標準偏差も, 平均から最も離れた値も動かない. 場所の手がかりは, 入り口で足される位置符号だけにある. そこで, 位置符号を足す前に小片を並べ替えて, 場所を壊す. 壊し方は, これと, 画像を変える3通りの, 合わせて4通りである. U-ViT は, スキップ接続が折り返すところで前後に分け, 位置を4つの部分にする. DiT には折り返しがないので, $u$ と $w$ の2つの部分にする.
+
+\paragraph{フローマッチング.} 画像 $x$ とノイズ $\varepsilon$ を直線 $(1-t)x+t\varepsilon$ で結び, 一様に選んだ時刻 $t$ で速度 $\varepsilon-x$ を回帰する~\cite{lipman2023flow,liu2023flow}. ネットワークは表\ref{tab:models}の FashionMNIST と同じ形の U-Net で, 4つのデータセットの学習画像で, それぞれ延べ410万枚を学習した(バッチ128, Adam, 学習率 $2\times10^{-4}$, 重みの指数移動平均を使用). ノイズの大きさは, $t=0.001$ に相当する $\sigma=0.0010$ である.
+
+\paragraph{VAE.} 同じブロックからなるエンコーダとデコーダを, $4\times4\times32$ の潜在変数だけでつなぐ~\cite{kingma2014vae}. デコーダは, 全画素に共通の分散を1つもつガウス分布で, 分散も学習する~\cite{rybkin2021sigma}. ノイズを使わずに学習するので $\sigma=0$ とし, 潜在変数の平均を通す1回の順伝播から特徴を読む. 比べる尤度の下界は, 潜在変数の標本8つの平均である. SVHN の VAE では, 尤度の下界のほうがよく見分ける(表\ref{tab:otherfull}).
+
+\paragraph{生成モデルでないネットワーク.} \method は, 分布内の画像を見慣れたネットワークであれば, 生成モデルでなくても使える. 自己教師あり学習の DINOv2~\cite{oquab2024dinov2}の ViT-B/14 に, ADM と同じ画像の中央 $224\times224$ を, ノイズを加えずに入れ, 12のブロックのすべてで, 小片ごとのトークンから位置と強さを読む. 壊し方は DiT と同じ4通りで, 位置は $u$ と $w$ の2つの部分にする. 学習画像は1万枚である. NINCO, iNaturalist, Textures, OpenImage-O の平均 AUROC は, 位置だけで81.1\%, 見慣れなさだけで85.7\%, \method で88.8\%で, ADM の86.6\%に並ぶ. ただし, 1億4200万枚で学習した DINOv2 では, 特徴の近さだけで, CIFAR-10 と CIFAR-100 が96.8\%で見分けられる. \method は, 対象の画像しかない場面で役立つ.
+
+\paragraph{ノイズの大きさ.} 規則の値は, これらのモデルに合わせて選んだものではない. 16倍にすると値が上がるモデルもある(表\ref{tab:ext}).
+\begin{table}[htbp]
+\caption{ほかの生成モデル. 列の意味は表\ref{tab:models}と同じ. Transformer では, 位置も強さも全ブロックで読む. 評価：1つの集合あたりの評価画像の数. 種：評価したノイズと並べ替え方の乱数の種の数.}
+\label{tab:gen}
+\centering\fontsize{6.8}{8.6}\selectfont\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lllcccccccc@{}}\toprule
+モデル & 分布内 & 入力 & 全ブロック & 段 & 位置 & 強さ & $\sigma$ & $N$ & 評価 & 種\\\midrule
+ADM & ImageNet & $256^2$ の画素 & 37 & 16--21 & 12288 & 22 & 0.0100 & 10000 & 1000 & 1\\
+ADM & LSUN bedroom & $256^2$ の画素 & 37 & 16--21 & 12288 & 22 & 0.0100 & 10000 & 300 & 1\\
+EDM2-XS & ImageNet & $512^2$ の潜在 ($4\times64^2$) & 37 & 13--22 & 9984 & 23 & 0.0305 & 10000 & 2000 & 3\\
+DiT-XL/2 & ImageNet & $256^2$ の潜在 ($4\times32^2$) & 28 & 1--28 & 64512 & 28 & 0.0100 & 10000 & 1000 & 1\\
+U-ViT-S/2 & CIFAR-10 & $32^2$ の画素 & 13 & 1--13 & 13312 & 13 & 0.0105 & 50000 & 2000 & 3\\
+フローマッチング & 4つのデータセット & $32^2$ の画素 & 29 & 7--21 & 2688 & 22 & 0.0010 & 50000 & 2000 & 3\\
+VAE & 4つのデータセット & $32^2$ の画素 & 29 & 7--21 & 2688 & 22 & 0 & 50000 & 2000 & 3\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{表\ref{tab:other}のすべての値. AUROC (\%) と FPR95 (\%). $^{\dagger}$は NINCO, iNaturalist, Textures, OpenImage-O の平均である. $^{\ddagger}$の CFS の列は, 尤度の下界の値.}
+\label{tab:otherfull}
+\centering\fontsize{6.8}{8.6}\selectfont\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{@{}lllcccccccccc@{}}\toprule
+ & & & \multicolumn{7}{c}{AUROC} & \multicolumn{3}{c}{FPR95}\\\cmidrule(lr){4-10}\cmidrule(l){11-13}
+モデル & 分布内 & 分布外 & CFS & kNN & 位置 & 近さ & 寄り & \two{見慣}{れなさ} & \method & CFS & kNN & \method\\\midrule
+\inputrows{tab_otherfull}\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{ほかの生成モデルで, ノイズを規則の値の16倍にしたときの平均 AUROC (\%). 集合の組は表\ref{tab:otherfull}と同じ. 16倍の値は, 乱数の種1つ.}
+\label{tab:ext}
+\centering\fontsize{7.4}{9.2}\selectfont\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lllcccccc@{}}\toprule
+ & & & \multicolumn{3}{c}{規則の値} & \multicolumn{3}{c}{16倍}\\\cmidrule(lr){4-6}\cmidrule(l){7-9}
+モデル & 分布内 & 分布外 & $\sigma$ & \two{見慣れ}{なさだけ} & \method & $\sigma$ & \two{見慣れ}{なさだけ} & \method\\\midrule
+\inputrows{tab_ext}\bottomrule
+\end{tabular}
+\end{table}
+
+\section{保存の跡と, 混ざった学習画像の実験}
+\label{app:store}
+\paragraph{ImageNet-64 の集合ごとの値.} ImageNet の画像の多くは, 大きく画質の高いファイルから縮められる. これに対して, Places365 は $256\times256$, CelebA は $178\times218$ の JPEG, SSB-hard は短い辺が224画素以下のファイルとして配られている. 表\ref{tab:noise}の右は, 分布内, 分布外, 学習画像のすべてを, 付録\ref{app:law}の JPEG の物差しと同じ手順で保存し直したときの値である. CelebA だけは, 主な実験と同じように, 先に中央の $140\times140$ を切り出す. 生成モデルは, 配布されている重みのままである. 規則どおりの小さなノイズでは, どの画像も JPEG の跡で見慣れなく見えるので, 差が小さくなる. ノイズを16倍にすると, 保存し直す前とほとんど同じ値に戻る. ノイズを強めるだけでは, ほかの手法はよくならない. CFS の2つの採点方法のよいほうは, 同じ大きさのノイズにしても, 下の4集合の平均で72.9\%である. $32\times32$ に縮めるモデルの評価には, $256\times256$ の JPEG の跡は残らない. CIFAR-10 のモデルで, Places の大きい画像をそのまま縮めたときと, $256\times256$ の JPEG を経たときの\method の AUROC は, 99.1\%と98.7\%である.
+\begin{table}[htbp]
+\caption{ImageNet-64 の評価から, 保存の跡を除く. AUROC (\%). 左は配布されているファイルから作った画像. 右は, 分布内, 分布外, 学習画像のすべてを $256\times256$ の JPEG(品質75)で保存し直してから縮めた画像. 「16倍」は, \method が加えるノイズの大きさを, 規則の値の16倍($\sigma=0.051$)にしたもの.}
+\label{tab:noise}
+\centering\footnotesize\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lcccccccc@{}}\toprule
+ & \multicolumn{4}{c}{配布されているファイル} & \multicolumn{4}{c}{すべて同じ JPEG で保存し直す}\\\cmidrule(lr){2-5}\cmidrule(l){6-9}
+分布外 & CFS & CFS-kNN & \method & \two{\method,}{16倍} & CFS & CFS-kNN & \method & \two{\method,}{16倍}\\\midrule
+\inputrows{tab_noise}\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{加工と出どころへの反応.} 画像の細部には, どう縮められ, どう保存されたかの跡が残っていて, ネットワークはその跡も見慣れている. CIFAR-10 のモデルで, 種類, 出どころ, 保存の仕方の1つだけが分布内と違う画像を判定すると(図\ref{fig:kind}), 種類が違う CIFAR-100 の AUROC は86\%だが, 同じ種類の物を別のところから集めた STL-10 も86\%, 分布内のテスト画像を JPEG で保存し直しただけのものも92\%になる. ノイズを強めると, 細部の跡から先に隠れ, 大きな形とその並びが残る. 16倍にすると, JPEG は54\%, STL-10 は71\%まで下がり, CIFAR-100 は91\%になる. ただし, 主な評価では跡の違いも手がかりになるので, 平均は94.3\%に下がる(表\ref{tab:six}). CIFAR-10-C の加工などを判定したときの値を表\ref{tab:react}に示す.
+\begin{figure}[htbp]\centering
+\figinput{fig_kind}
+\caption{\textbf{ノイズを強めると, 種類への反応が残る.} CIFAR-10 のモデルで, 種類, 出どころ, 保存の仕方の1つだけが分布内と違う画像を分布外としたときの\method の AUROC. JPEG は分布内のテスト画像を品質75で保存し直したもの, CIFAR-10.1 は種類も出どころも同じ別の画像~\cite{recht2018cifar101}である. 写真は, それぞれのノイズを加えた分布内の画像.}
+\label{fig:kind}
+\end{figure}
+\begin{table}[htbp]
+\caption{CIFAR-10 のモデルで, それぞれの画像を分布外とみなしたときの AUROC (\%). 上の段は CIFAR-10-C~\cite{hendrycks2019imagenetc}の15種類の加工(それぞれ5段階の強さの平均)で, 低いほど加工に左右されない. いちばん下の CIFAR-100 は, 高いほどよい. ノイズは規則の値.}
+\label{tab:react}
+\centering\footnotesize\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lccccc@{}}\toprule
+画像 & CFS-kNN & 近さ & 寄り & 見慣れなさ & \method\\\midrule
+\inputrows{tab_react}\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{学習画像に混ざった分布外の画像.} 評価する分布外の集合ごとに, 同じ集合の, 評価に使わない500枚を, 手法の形を決めるときに使った画像から無作為に選び, もっている学習画像から無作為に残した9500枚(5\%のとき), または4500枚(10\%のとき)に加える. もつ学習画像は, 混ざった画像を含めて, それぞれ1万枚と5000枚になる. 加えた画像も, 学習画像と同じように壊し, 信号のある軸, 物差し, 振れ幅の式, 3つの枚数のすべてを, 混ざった画像を含めて求め直す. 判定するのは, その分布外の集合と, 分布内のテスト画像である. 乱数の種は1つである. 10\%混ぜると, \method の平均 AUROC は97.5\%から92.5\%に下がる. CFS-kNN は87.0\%から56.9\%に落ちる(表\ref{tab:contam}).
+\begin{table}[htbp]
+\caption{学習画像に分布外の画像が混ざったときの, 5つの分布内の平均 AUROC (\%). 評価と同じ分布外の集合の, 別の画像500枚を, 検知器がもつ学習画像に混ぜた. 生成モデルは変えない.}
+\label{tab:contam}
+\centering\footnotesize\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lccc}\toprule
+ & \multicolumn{3}{c}{混ざる割合}\\\cmidrule(l){2-4}
+判定に使うもの & 0\% & 5\% & 10\%\\\midrule
+\inputrows{tab_contam}\bottomrule
+\end{tabular}
+\end{table}
+
+\section{すべての値}
+\label{app:tables}
+この節の表は, 表\ref{tab:terms}の5つの拡散モデルの列, 表\ref{tab:af}, 表\ref{tab:pairs}を除いて, 段より前の層を替えずに求めた.
+
+\paragraph{物差し}(表\ref{tab:rulers}){\bf .} 位置と, 学習画像についての平均のとり方はそのままにして, 物差しだけを替えた. 学習データの広がりから決まる物差しは, 近さだけでは, 最もよいものでも92.3\%, 残りの2つを足しても97.2\%である. 効くのは, 入力した画像自身の振れ幅である. 無作為に選んだ学習画像のものに替えると, 94.1\%に下がる. 学習画像の側は, 互いに入れ替えても97.1\%で, ほぼ同じである.
+\begin{table}[htbp]
+\caption{\textbf{3つの枚数を, 1つずつ, また2つずつ使ったとき.} 平均 AUROC と FPR95 (\%). 5つの拡散モデルは, 表\ref{tab:main}と同じ条件(前の層を小さな目に替えた\method). ほかの生成モデルは, 表\ref{tab:other}の13個の平均.}
+\label{tab:terms}
+\centering\footnotesize\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lcccc}\toprule
+ & \multicolumn{2}{c}{5つの拡散モデル} & \multicolumn{2}{c}{ほかの生成モデル}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+数えるもの & AUROC & FPR95 & AUROC & FPR95\\\midrule
+\inputrows{tab_terms}\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\caption{物差しだけを替えた比較. 左の6列は, 近さだけでの平均 AUROC (\%). 右端は, 寄りと見慣れなさを足したときの, 5つの平均.}
+\label{tab:rulers}
+\centering\fontsize{7.4}{9.2}\selectfont\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{lccccccc}\toprule
+物差し & CIFAR-10 & SVHN & CelebA & ImageNet-64 & FashionMNIST & 平均 & 3つとも\\\midrule
+\inputrows{tab_rulers}\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{決めごと}(表\ref{tab:choice}, 表\ref{tab:sigma}, 表\ref{tab:stage}){\bf .} 距離の式を, 正規分布のあいだの別の隔たりに替えても, 位置の分け方や読むブロックを替えても, 残す軸の数を替えても, 壊し方を1つ除いても, 物差しの端を1つの壊し方だけで決めても, 平均 AUROC の変化は0.2ポイント以下である. 近さの見積もりは, 学習画像を近い順に並べて $1/k$ の重みをかけた和に替えても97.4\%でほとんど変わらず, 近い数枚だけか, すべてを同じ重みで使うと下がる. 寄りを測るための並びの壊れた画像は, 90度の回転や上下の反転に替えてもよいが, 小片を並べ替えた画像に替えると97.1\%に下がる. 小片の境目に, もとの画像にない縁ができるためと考えられる. ノイズの大きさを0から4倍まで変えたときの変化は, 0.6ポイント以下である.
+\begin{table}[htbp]
+\caption{\method の決めごとを1つずつ替えたときの, 5つの分布内の平均 AUROC と FPR95 (\%). 手法の形を決めるときに使った画像と, 学習画像1万枚での値なので, 表\ref{tab:main}とは少し異なる. $^{*}$は\method で使うもの.}
+\label{tab:choice}
+\centering\fontsize{6.4}{8.2}\selectfont\setlength{\tabcolsep}{1.4pt}
+\begin{minipage}[t]{0.487\textwidth}\centering
+\begin{tabular}[t]{@{}llcc@{}}\toprule
+決めごと & 替えたもの & AUROC & FPR95\\\midrule
+\inputrows{tab_choice_a}\bottomrule
+\end{tabular}
+\end{minipage}\hfill\begin{minipage}[t]{0.505\textwidth}\centering
+\begin{tabular}[t]{@{}llcc@{}}\toprule
+決めごと & 替えたもの & AUROC & FPR95\\\midrule
+\inputrows{tab_choice_b}\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}
+
+\paragraph{壊し方}(表\ref{tab:breaksall}){\bf .} 画像と特徴マップの変え方を17通り用意し, 1つずつ, 物差しの端, 振れ幅, 寄りのすべてに使った. 見慣れなさだけの AUROC は, 値を変えずに並びを大きく変える7通り(場所の並べ替え, 半分のずらし, 回転, 縦横の入れ替え, 上下の反転)で85.8\%から94.1\%である. 値の意味を変えるもの(色の入れ替え, 濃淡の反転など)では, よくても85.9\%, 自然な画像のままになる左右の反転では71.9\%である.
+\begin{table}[htbp]
+\caption{1つの壊し方だけを使ったときの平均 AUROC (\%). 左の5列は, 見慣れなさだけでの, 分布内ごとの値. 右の4列は, 5つの平均. 手法の形を決めるときに使った画像と, 学習画像1万枚での値. $^{*}$は\method で使うもの. $^{\dagger}$は1色の FashionMNIST を除いた平均.}
+\label{tab:breaksall}
+\centering\fontsize{7.4}{9.2}\selectfont\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lccccccccc@{}}\toprule
+ & \multicolumn{5}{c}{見慣れなさだけ} & \multicolumn{4}{c}{5つの平均}\\\cmidrule(lr){2-6}\cmidrule(l){7-10}
+壊し方 & CIFAR-10 & SVHN & CelebA & ImageNet-64 & FashionMNIST & 見慣れなさ & 近さ & 寄り & 3つとも\\\midrule
+\inputrows{tab_breaksall}\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\caption{もつ学習画像の数と平均 AUROC (\%). 抜き出し方を変えた5回の平均. 乱数の種は1つ.}
+\label{tab:bank}
+\centering\footnotesize\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+学習画像 & CIFAR-10 & SVHN & CelebA & ImageNet-64 & FashionMNIST & 平均 & FPR95\\\midrule
+\inputrows{tab_bank}\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\caption{手法の形を決めるときに一度も使っていない分布外の集合(各500枚, 乱数の種3つの平均)での AUROC と FPR95 (\%).}
+\label{tab:af}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll*{4}{rr}@{}}\toprule
+ & & \multicolumn{2}{c}{CFS} & \multicolumn{2}{c}{CFS-kNN} & \multicolumn{2}{c}{位置だけ} & \multicolumn{2}{c}{\method}\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+分布内 & 分布外 & AUROC & FPR95 & AUROC & FPR95 & AUROC & FPR95 & AUROC & FPR95\\\midrule
+\inputrows{tab_af}\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\caption{加えるノイズの大きさを, 規則の値の何倍かに変えたときの, \method の平均 AUROC と, 5つの平均の FPR95 (\%). 手法の形を決めるときに使った画像と, 学習画像1万枚での値. ImageNet-64 で16倍以上にすると下がるのは, 保存の跡が隠れるためである(付録\ref{app:store}).}
+\label{tab:sigma}
+\centering\footnotesize\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+ノイズ & CIFAR-10 & SVHN & CelebA & ImageNet-64 & FashionMNIST & 平均 & FPR95\\\midrule
+\inputrows{tab_sigma}\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\caption{ノイズを規則の値の16倍にしたときの, 表\ref{tab:main}と同じ評価の画像での平均 AUROC と, 5つの平均の FPR95 (\%). 乱数の種3つの平均. ImageNet-64 の集合ごとの値は表\ref{tab:noise}.}
+\label{tab:six}
+\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llccccccc@{}}\toprule
+ノイズ & & CIFAR-10 & SVHN & CelebA & ImageNet-64 & FashionMNIST & 平均 & FPR95\\\midrule
+\inputrows{tab_six}\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\caption{読んで並べ替える段を替えたときの, \method の平均 AUROC (\%). 段の最初のブロックから, 次の解像度に戻る最初のブロックまでを読み, その段の入り口と最初のブロックのあとで場所を並べ替える. 手法の形を決めるときに使った画像と, 学習画像1万枚での値. --：その段がない, または段の前後のブロックがそろわない.}
+\label{tab:stage}
+\centering\footnotesize\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lccccc@{}}\toprule
+段 & CIFAR-10 & SVHN & CelebA & ImageNet-64 & FashionMNIST\\\midrule
+\inputrows{tab_stage}\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\caption{主な実験の51組の AUROC と FPR95 (\%). 乱数の種3つの平均. 「近さ」「寄り」「見慣れなさ」は, 式\eqref{eq:score}の3つの項のそれぞれだけでの値. 評価の条件は表\ref{tab:main}と同じ.}
+\label{tab:pairs}
+\centering\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{@{}l*{6}{rr}@{}}\toprule
+ & \multicolumn{2}{c}{CFS} & \multicolumn{2}{c}{CFS-kNN} & \multicolumn{2}{c}{近さ} & \multicolumn{2}{c}{寄り} & \multicolumn{2}{c}{見慣れなさ} & \multicolumn{2}{c}{\method}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(l){12-13}
+分布外 & AUC & FPR & AUC & FPR & AUC & FPR & AUC & FPR & AUC & FPR & AUC & FPR\\\midrule
+\inputrows{tab_pairs_a}\midrule
+\inputrows{tab_pairs_b}\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{計算の全体}
+\label{app:code}
+ネットワークの順伝播と $u$, $w$ への変換を除くと, \method の計算は次がすべてである(PyTorch). \texttt{signal\_axes} は信号のある軸を, \texttt{scale} は座標 $y$ への変換と $\log\lambda_k$ を, \texttt{unfamiliarity} は式\eqref{eq:b}の $b(x)$ を求める. $p(x)$ は $b(x)$ とともに増えるので, 順位を数えるには $b(x)$ で足りる. \texttt{unfamiliarity\_without} は, 学習画像の $b$ を, その画像を除いて求める(付録\ref{app:axes}). \texttt{effect} は, 学習画像の振れ幅を求める. 学習画像の3つの順位と $d$ は, 実際には一度だけ計算してもっておく.
+\par\vspace{2mm}
+\input{code}
+

@@ -1,0 +1,37 @@
+% sec6.tex -- 6 分布外検知の性能
+\section{分布外検知の性能}
+\label{sec:exp}
+\paragraph{設定.} 指標は AUROC と, 分布内の画像の95\%を残すときに分布外の画像が通過する割合(FPR95)で, 分布内ごとに自然画像の集合で平均し, さらに5つで平均する. 各集合は2000枚で, 値は乱数を変えた3回の平均, 95\%信頼区間は画像のブートストラップ(2000回)による. 手法の形は, 学習画像と, 評価と同じデータセットから取り分けた別の画像を見て決めた. 評価の画像は, 形を決めるのに使っていない. \method と CFS がもつ学習画像は, 同じ5万枚である. 10の先行手法は, 同じ5つのモデルに, 公開された設定で当てはめた(付録\ref{app:baselines}). \ref{sec:measure}節, \ref{sec:relations}節, 表\ref{tab:other}と, 付録の分析では, 断りのないかぎり, 段より前の層を替えていない.
+
+\begin{table}[t]
+\caption{\textbf{先行手法との比較.} AUROC と FPR95 (\%). 時間は1枚あたりのミリ秒で, 5つのモデルの平均(RTX 2080 Ti. 上の段は半精度, 下の段の先行手法は単精度). 1枚に10回以上ネットワークを評価する8つの手法は, 各集合500枚で比べた. 太字は段ごとの最良.}
+\label{tab:main}
+\centering\footnotesize\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lccccc<{\hspace{7pt}}ccr}\toprule
+ & \multicolumn{5}{c}{分布内データセットごとの AUROC} & \multicolumn{2}{c}{5つの平均} & \\\cmidrule(l{4pt}r{9pt}){2-6}\cmidrule(lr){7-8}
+手法 & CIFAR-10 & SVHN & CelebA & \two{ImageNet}{-64} & \two{Fashion}{MNIST} & AUROC & FPR95 & 時間\\\midrule
+\inputrows{tab_main}\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{先行手法との比較.} \method の平均 AUROC は97.3\%(95\%信頼区間97.2--97.4), FPR95 は12.5\%で, 1枚を平均0.078ミリ秒で判定する(表\ref{tab:main}). 同じ学習画像を使い, 同じく1回の順伝播で判定する CFS-kNN は87.7\%, 37.5\%, 0.53ミリ秒である. 51組のうち43組で CFS-kNN の AUROC を上回り, 残りは小数第1位まで同じである. 1枚に10回以上ネットワークを評価する8つの手法の最良は, 85.0\%である. 先行手法には, どれも大きく崩れる分布内データセットがあるが, \method は, 最も低いImageNet-64でも90.7\%である. 手法の形を決めるときに一度も使っていない集合との20組では, 平均 AUROC は91.6\%で, CFS-kNN は86.5\%である(付録の表\ref{tab:af}).
+
+\paragraph{3つの枚数.} 1つずつ使ったときの平均 AUROC は, 近さが96.9\%, 寄りが91.9\%, 見慣れなさが95.4\%である(付録の表\ref{tab:terms}). 見慣れなさだけでも, どの先行手法よりも高い. この項は2つの共分散行列だけで決まり, 学習画像をもたなくてよい. 近さの物差しを, 学習画像の標準偏差や共分散で決まるものに替えると, 近さだけの AUROC は5ポイント近く下がる(付録の表\ref{tab:rulers}). 3つの重みを2倍や半分にしても, 値の変化は0.2ポイントより小さい(付録の表\ref{tab:choice}).
+
+\begin{table}[t]
+\begin{minipage}[t]{0.573\textwidth}
+\captionof{table}{\textbf{高い解像度と, ほかの生成モデル.} 平均 AUROC (\%). 段より前の層は替えていない. 近い：SSB-hard, NINCO. 遠い：iNaturalist, Textures, OpenImage-O. $^{\dagger}$は NINCO と遠い3つの平均, $^{\ddagger}$は尤度の下界の値.}
+\label{tab:other}
+\vspace{1mm}
+\centering\fontsize{7.6}{9.4}\selectfont\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}[t]{@{}llcccc@{}}\toprule
+モデル, 分布内 & 分布外 & CFS & \two{CFS-}{kNN} & \two{$p(x)$}{だけ} & \method\\\midrule
+\inputrows{tab_other1}\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.420\textwidth}
+\vspace{0pt}\centering\figinput{fig_classes}
+\captionof{figure}{\textbf{見慣れたものに似た画像は, 見慣れて見える.} CIFAR-10 のモデルでの, CIFAR-100 のクラスごとの見慣れなさの中央値.}
+\label{fig:classes}
+\end{minipage}
+\end{table}
+\paragraph{高い解像度と, ほかの生成モデル.} 式も定数も変えずに, ほかの13個の生成モデルに当てはめた(表\ref{tab:other}. 設定は付録\ref{app:gen}). 高い解像度の拡散モデル, Transformer, フローマッチング, VAE である. 平均 AUROC は89.1\%で, モデルごとに CFS の2つの採点方法のよいほうを選んだ平均の80.7\%を上回る. 分布外との91組のうち90組で, 見慣れなさは0と1の間にある(付録の表\ref{tab:lawother}). \ref{sec:relations}節の式は, 調べた11個のモデルでも成り立つ(付録の表\ref{tab:rel}).

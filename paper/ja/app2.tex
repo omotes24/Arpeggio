@@ -1,0 +1,76 @@
+% app2.tex -- 付録F--J: モデルと画像, 関係の実験, 見慣れなさの値, 見慣れなさの実験, 小さな目
+\section{モデルと画像}
+\label{app:models}
+主な実験の5つのモデルを表\ref{tab:models}に示す. 公開されている学習済みの重みをそのまま使い, FashionMNIST のモデルだけは本研究で学習した. ImageNet-64 のモデルは, EDM2 とともに配布されている無条件のネットワークである.
+
+分布内は CIFAR-10~\cite{krizhevsky2009cifar}, SVHN~\cite{netzer2011svhn}, CelebA~\cite{liu2015celeba}, $64\times64$ の ImageNet~\cite{russakovsky2015imagenet}, FashionMNIST~\cite{xiao2017fmnist}である. CIFAR-10, SVHN, CelebA に対する自然画像の分布外集合は, CIFAR-10, CIFAR-100, SVHN, CelebA, Textures~\cite{cimpoi2014dtd}, TinyImageNet~\cite{le2015tiny}, 縮小の跡を除いた LSUN-fix と ImageNet-fix~\cite{tack2020csi}, $32\times32$ の ImageNet~\cite{chrabaszcz2017imagenet64}, Places365~\cite{zhou2018places}のうち, 自身を除く9つである. ImageNet-64 に対しては, OpenOOD v1.5~\cite{zhang2023openood}の画像の一覧による SSB-hard~\cite{vaze2022openset}, NINCO~\cite{bitterwolf2023ninco}, iNaturalist~\cite{huang2021mos}, Textures, OpenImage-O~\cite{wang2022vim}と, Places365, CelebA の7つ, FashionMNIST に対しては, MNIST~\cite{lecun1998gradient}, KMNIST~\cite{clanuwat2018kmnist}, Omniglot~\cite{lake2015omniglot}, notMNIST の4つを使う. 合わせて38組である. このほかに, 一様ノイズと定数の画像(ImageNet-64 を除く)の8組と, 上下を反転した分布内の画像の5組を加えた51組の値を, 表\ref{tab:pairs}に示す.
+
+加えるノイズの大きさは, モデルの学習に使われたノイズのうち, 小さいほうから1000分の1の位置の大きさとする. これを\term{規則の値}と呼ぶ. ノイズを加えなくても, 平均 AUROC は変わらない(表\ref{tab:sigma}). $8\times8$ より粗い段をもつモデルでは, 粗い段のブロックも通すが, 位置には読まない. 強さは, 場所が1つしかない特徴マップを除いて, 通ったすべてのブロックで読む. 並べ替えた特徴マップは, その先の計算にも, その特徴マップから出るスキップ接続にも渡す. それより前のブロックからのスキップ接続には, 並べ替えない画像のものを使う.
+\begin{table}[htbp]
+\caption{主な実験の5つのモデル. 全ブロック：ネットワークのブロックの数. 段：$8\times8$ の特徴マップを出すブロックの番号(入力側から)で, 位置に読む. 判定する画像は, その次のブロックまで進めて止める. 位置, 軸, 強さ：位置, $x$, $z$ の次元. $\sigma$：加えるノイズの大きさ. $d$：増え方(乱数の種1つ). もつ学習画像は, どれも5万枚である.}
+\label{tab:models}
+\centering\fontsize{7.4}{9.2}\selectfont\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lllccccccc@{}}\toprule
+分布内 & モデル & 学習のノイズ & 全ブロック & 段 & 位置 & 軸 & 強さ & $\sigma$ & $d$\\\midrule
+\inputrows{tab_models}\bottomrule
+\end{tabular}
+\end{table}
+
+\section{関係の実験}
+\label{app:relations}
+\paragraph{小片の動かし方と替え方}(\ref{sec:mix}節, \ref{sec:compose}節){\bf .} 評価の画像を, 集合ごとに2000枚使う. 画像を $8\times8$ 個の格子に切る. 1つの小片は, $32\times32$ の画像で $4\times4$ 画素, $64\times64$ の画像で $8\times8$ 画素である. 割合 $q$ は0から1まで8分の1ずつ変え, 選ぶ小片は画像ごとに変える. 動かすときは, 選んだ小片の中で場所を1つずつずらし, どの小片も必ず動くようにする. もう1枚の小片に替えるときは, 相手の画像を, 同じ集合から画像ごとに1枚決める. 1つずつ別の画像から替えるときは, 小片ごとに, 同じ集合から無作為に選ぶ. $p$ は, 何も変えない分布内のテスト画像と比べた, 広がりの傾きである. $r$ は, 動かしたときの9つの $p$ に, 式\eqref{eq:moved}を最小2乗法で合わせて決める. モデルごとの値を表\ref{tab:rel}に示す. 手法の形を決めるときに使った, 取り分けた画像1000枚で測っても, $r$ の差は0.03以下である. ほかの生成モデルでは, もつ学習画像を1万枚とし, 取り分けた画像を1000枚ずつ使う(DiT は500枚). 1枚の計算に時間のかかる2つの ADM では, 測っていない.
+
+分布外の画像の小片を動かしたときに, 式\eqref{eq:product}から最も外れるのは, ImageNet-64 に対する Places365 と CelebA で, 直線に乗らない2組である(付録\ref{app:law}). SVHN のモデルでは, 小片をすべて動かした分布外の画像の $p$ が, $p_1$ を最大で0.15超える. 数字の写真に現れない部分は, 1つだけでも見慣れないからである. 小片の半分だけが見慣れない画像が, 全体が見慣れない画像よりも見慣れなく見えるのは, ほかの生成モデルでは, 81組のうち50組である. どちらになるかを, 命題\ref{prop:law}(ii)は74組で言い当てる.
+\begin{table}[htbp]
+\caption{関係の実験の値. 誤差は, 測った値と式の値の差の2乗平均の平方根. 動かす：式\eqref{eq:moved}. 半分：小片の半分をもう1枚の小片に替えたときの $p/p_1$, 式はその式\eqref{eq:mixed}の値. すべて別：すべての小片を別々の画像から集めたときの $p/p_1$ (\%). 分布外：分布外の集合の小片を, 動かしたときの式\eqref{eq:product}の誤差と, 分布内の画像に混ぜたときの式\eqref{eq:mixed}の誤差. AUROC：$p(x)$ だけで見分けた AUROC と, $p$ だけから求めた値の誤差(ポイント).}
+\label{tab:rel}
+\centering\fontsize{7.4}{9.2}\selectfont\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}llccccccccccc@{}}\toprule
+ & & & & 動かす & \multicolumn{3}{c}{もう1枚と混ぜる} & すべて別 & \multicolumn{3}{c}{分布外} & AUROC\\\cmidrule(lr){5-5}\cmidrule(lr){6-8}\cmidrule(lr){9-9}\cmidrule(lr){10-12}\cmidrule(l){13-13}
+モデル & 分布内 & $r$ & $p_1$ & 誤差 & 半分 & 式 & 誤差 & $p/p_1$ & 組 & 動かす & 混ぜる & 誤差\\\midrule
+\inputrows{tab_rel}\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{つぎ目の数を変える}(\ref{sec:grow}節){\bf .} 画像の半分を, 別の1枚の分布内の画像に替える. 替え方を, 32個の小片をばらばらに選ぶ, 対角の2つの四半分を選ぶ, 左右の半分を選ぶ, の3通りにすると, つぎ目は, 隣どうしの境目112か所のうち56, 16, 8か所になる. それぞれについて, 2枚の境を小片の幅でなめらかに混ぜて, つぎ目をなくした画像も作る. 表\ref{tab:seams}の右端は, 半分の小片の, 色ごとの平均だけを, 別の1枚の同じ場所の小片のものに替えたときである. どの小片も, 模様は変わらず, 平均の色も, 分布内の画像がその場所にもつものである. それでも $p$ は, 小片をまるごと替えたときの84\%から101\%になる. 関係には, 色や明るさの合い方も含まれる. 学習の前のネットワークでは, つぎ目が減るほど $p$ は0に近づき, つぎ目しか見えていない. 小片を並べ替えた画像で学習したネットワークと, CIFAR-10 の VAE も, 同じである. 図\ref{fig:told}(d)の, ほかの生成モデルの AUROC は, 表\ref{tab:otherfull}と同じ条件での値である.
+
+替える側を見慣れない画像にしても, 同じ数え方が成り立つ. 分布内どうしで半分を替えたときの $\frac{p}{p_1}$ を $h$ とすると, 残る割合 $1-h$ は, 2枚の半分ずつからなる. 見慣れない側では, そのうちの $s$ の割合しか残らないので
+\begin{equation}
+1-\frac{p}{p_1}=\frac{(1-h)(1+s)}{2}
+\label{eq:halves}
+\end{equation}
+となる. 評価の38組を, 6通りの替え方で測ると, この値との差は0.05である(2乗平均の平方根). 全体が見慣れない画像よりも見慣れなく見えるのは, ばらばらに替えたときの31組に対し, 四半分では22組, 左右では6組である. 隣どうしをまとめて替えるほど, 失われる関係が少ないからで, どちらになるかを, 式は228通りのうち209通りで言い当てる.
+\begin{table}[htbp]
+\caption{画像の半分を別の1枚に替えたときの $p/p_1$. 「なし」は, つぎ目をなくした画像. 5つの拡散モデルは評価の画像2000枚, ほかは1000枚.}
+\label{tab:seams}
+\centering\fontsize{7.6}{9.4}\selectfont\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llcccccccc@{}}\toprule
+ & & & \multicolumn{2}{c}{ばらばら} & \multicolumn{2}{c}{四半分} & \multicolumn{2}{c}{左右} & 色の平均\\\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+モデル & 分布内 & $p_1$ & あり & なし & あり & なし & あり & なし & だけ\\\midrule
+\inputrows{tab_seams}\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\figinput{fig_learn}
+\caption{\textbf{見慣れなさの差は, 学習した並びから生まれる.} CIFAR-10 で学習した小さな拡散モデルでの, 分布外集合9つの平均 AUROC. (a) そのままの画像で学習したとき. (b) $4\times4$ 画素の小片を無作為に並べ替えた画像で学習したとき. 評価の画像はどちらも同じで, 加工していない.}
+\label{fig:learn}
+\end{figure}
+\paragraph{学習の実験}(\ref{sec:grow}節){\bf .} ネットワークは2220万のパラメータをもつ U-Net で, CIFAR-10 の4万5000枚を, バッチ128, Adam, 学習率 $2.5\times10^{-4}$, 重みの指数移動平均(半減期50万枚)で, EDM の損失によって学習した. 小片を並べ替えるモデルでは, $4\times4$ 画素の64個の小片を, 学習に使うたびに, 画像ごとに違う無作為な順に並べ替える. 評価には, 学習画像1万枚と, 手法の形を決めるときに使った, 取り分けた画像を, 各集合1000枚使う. 図\ref{fig:learn}では, 学習画像も評価の画像も, 加工していない. 学習画像のそれぞれを確率2分の1で転置して学習すると, 縦と横を入れ替えても並びの壊れた画像にはならないので, 寄りだけの AUROC は, そのままの画像で学習したモデルの83.2\%に対して64.4\%に下がる. 見慣れなさだけでは86.5\%で, ほとんど変わらない. 縦横の入れ替えのほかに, 場所の壊し方があるためである.
+
+\paragraph{目の学習}(\ref{sec:where}節){\bf .} 目は, 入力から $8\times8$ の段の最初のブロックまでである. 新しい目は, ResNet-18 の最初の3段(残差ブロック2つずつ)で, $32\times32$, $16\times16$, $8\times8$ の特徴マップを出す. チャネルの数は, 最後の段で, もとのネットワークの $8\times8$ の段のチャネル数の最大値と同じにし, 前の段はその2分の1と4分の1とする. $64\times64$ の画像では, 最初の畳み込みの幅を2にする. 出力は, 段の最初のブロックが出す特徴マップと, 目に含まれていたブロックの強さである. 学習画像と, その半分を, 縦横の入れ替え, 上下の反転, 半分のずらし, 小片の入れ替えで壊した画像を入れ, もとのネットワークの出す値との2乗誤差を, チャネルごとの分散で割って小さくする. 重みは無作為な値から始め, ほかのデータセットの重みも, クラスのラベルも, 分布外の画像も使わない. 図\ref{fig:method}(a)の実験では, どの目も, 延べ200万枚で学習した. 値は, 手法の形を決めるときに使った, 取り分けた画像で, 乱数の種を1つにして測った.
+
+\section{小さな目と, 速い計算}
+\label{app:small}
+\paragraph{形と学習.} \method の目も, 付録\ref{app:relations}と同じ形の小さなネットワークである. 替えたブロックの強さは, 小さな目が言い当てた値を使う. 学習画像の位置, 振れ幅の式, 2つの共分散行列も, 替えたネットワークで読み直す. 目は, 分布内ごとに, 同じ手順で学習する. まず, 段の最初の特徴マップとブロックの強さを言い当てるように, 延べ600万枚で学習する. 次に, 小さな目の出す特徴マップを段に通し, 位置ともとの位置との2乗誤差も小さくしながら, 延べ200万枚で学習する. 段の重みは変えない. 小さな目に替えても, 分布外の38組の $p$ は, 平均で0.03しか変わらない. 前の層を替えずに同じ式で判定すると, 平均 AUROC は97.6\%で, 1枚に0.37ミリ秒かかる. \ref{sec:measure}節, \ref{sec:relations}節と, 以下の付録の表は, 断りのないかぎり, 前の層を替えないときの値である.
+
+\paragraph{波の積による畳み込み.} 段の中の計算の大部分は, $3\times3$ の畳み込みである. $8\times8$ の特徴マップの外側は0なので, 右と下に0を1列ずつ足した $9\times9$ の特徴マップが, 縦にも横にも繰り返しているとみなしても, 結果は変わらない. 繰り返す特徴マップの畳み込みは, 離散フーリエ変換すると, 81個の波ごとの積になる. 定数の波のほかは, 余弦と正弦の40組であり, 組の積は複素数の積なので, 実数の積3回で計算できる. $C$ チャネルから $C'$ チャネルへの畳み込みに要る $C\times C'$ の行列との積は, $64\times9=576$ 回から $1+3\times40=121$ 回に減る. 変換は長さを変えないので, 半精度でも丸め誤差は増えない. 小さな目の最後の段も, 同じように計算する. モデルごとの時間を表\ref{tab:time}に示す.
+\begin{table}[htbp]
+\caption{モデルごとの, 1枚の判定にかかる時間(ミリ秒. RTX 2080 Ti, 半精度). 200枚から1600枚までをまとめて判定したときの, 最も短い値.}
+\label{tab:time}
+\centering\footnotesize\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lcccccc}\toprule
+手法 & CIFAR-10 & SVHN & CelebA & ImageNet-64 & FashionMNIST & 平均\\\midrule
+\inputrows{tab_time}\bottomrule
+\end{tabular}
+\end{table}
